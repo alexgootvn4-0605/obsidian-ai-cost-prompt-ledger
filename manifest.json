@@ -1,0 +1,10 @@
+{
+  "id": "ai-cost-prompt-ledger",
+  "name": "AI Cost & Prompt Ledger",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Track LLM token usage, prompt-caching savings, and monthly AI spend directly inside Markdown notes and code blocks.",
+  "author": "DevIntel",
+  "authorUrl": "https://payhip.com/DevIntelStore",
+  "isDesktopOnly": false
+}
