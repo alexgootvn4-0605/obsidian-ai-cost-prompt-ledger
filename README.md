@@ -1,4 +1,4 @@
-# AI Cost & Prompt Ledger for Obsidian
+# AI Cost and Prompt Ledger
 
 Track LLM token usage, prompt-caching discounts, and monthly AI spend directly inside your Obsidian Markdown notes.
 

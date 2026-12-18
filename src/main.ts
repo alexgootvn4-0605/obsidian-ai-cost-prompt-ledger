@@ -320,7 +320,7 @@ class AICostSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    new Setting(containerEl).setName("AI Cost & Prompt Ledger Settings").setHeading();
+    new Setting(containerEl).setName("Vault and Export Configuration").setHeading();
 
     new Setting(containerEl)
       .setName("Vault summary note path")
