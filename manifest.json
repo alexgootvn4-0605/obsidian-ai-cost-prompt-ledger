@@ -5,6 +5,6 @@
   "minAppVersion": "1.4.0",
   "description": "Track LLM token usage, prompt-caching savings, and monthly AI spend directly inside Markdown notes and code blocks.",
   "author": "DevIntel",
-  "authorUrl": "https://payhip.com/DevIntelStore",
+  "authorUrl": "https://github.com/alexgootvn4-0605",
   "isDesktopOnly": false
 }
