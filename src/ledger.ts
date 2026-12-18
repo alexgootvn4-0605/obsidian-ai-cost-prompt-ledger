@@ -488,8 +488,8 @@ export function parseAiCostBlock(
   // 1. JSON array or object support
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
     try {
-      const parsed = JSON.parse(trimmed);
-      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const parsed: unknown = JSON.parse(trimmed);
+      const items: unknown[] = Array.isArray(parsed) ? parsed : [parsed];
       for (const item of items) {
         if (item && typeof item === "object") {
           const raw = mapObjectToRawEntry(item as Record<string, unknown>, source);

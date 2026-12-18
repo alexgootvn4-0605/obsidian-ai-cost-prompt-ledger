@@ -83,7 +83,7 @@ export default class AICostPromptLedgerPlugin extends Plugin {
 
   private getCustomPricingMap(): Record<string, ModelPricing> | undefined {
     try {
-      const parsed = JSON.parse(this.settings.customPricingJson || "{}");
+      const parsed: unknown = JSON.parse(this.settings.customPricingJson || "{}");
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         return parsed as Record<string, ModelPricing>;
       }
@@ -299,7 +299,8 @@ export default class AICostPromptLedgerPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const rawData = (await this.loadData()) as Partial<AICostSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, rawData ?? {});
   }
 
   async saveSettings(): Promise<void> {
@@ -319,7 +320,7 @@ class AICostSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "AI Cost & Prompt Ledger Settings" });
+    new Setting(containerEl).setName("AI Cost & Prompt Ledger Settings").setHeading();
 
     new Setting(containerEl)
       .setName("Vault summary note path")
@@ -386,7 +387,7 @@ class AICostSettingTab extends PluginSettingTab {
           })
       );
 
-    containerEl.createEl("h3", { text: "Pro Sync & Prompt Cost Templates" });
+    new Setting(containerEl).setName("Pro Sync & Prompt Cost Templates").setHeading();
     const proDesc = containerEl.createEl("p");
     proDesc.appendText(
       "Unlock automated API invoice sync scripts, Dataview cost dashboards, and team budget templates at "

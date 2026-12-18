@@ -215,12 +215,12 @@ test("built main.js has zero runtime npm dependencies and loads cleanly with obs
   // Verify manifest.json and versions.json match Obsidian plugin spec
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "manifest.json"), "utf8"));
   assert.equal(manifest.id, "ai-cost-prompt-ledger");
-  assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.version, "1.0.1");
   assert.equal(manifest.minAppVersion, "1.4.0");
   assert.equal(manifest.isDesktopOnly, false);
 
   const versions = JSON.parse(fs.readFileSync(path.join(rootDir, "versions.json"), "utf8"));
-  assert.equal(versions["1.0.0"], "1.4.0");
+  assert.equal(versions[manifest.version], manifest.minAppVersion);
 
   // Load main.js in an isolated sandbox mocking only 'obsidian'
   const registeredBlocks = [];

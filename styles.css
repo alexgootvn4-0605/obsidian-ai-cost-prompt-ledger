@@ -56,8 +56,10 @@
   font-weight: 600;
 }
 
+.ai-cost-table th.ai-cost-num,
+.ai-cost-table td.ai-cost-num,
 .ai-cost-num {
-  text-align: right !important;
+  text-align: right;
   font-family: var(--font-monospace);
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "ai-cost-prompt-ledger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Obsidian Community Plugin to track LLM token usage, prompt-caching discounts, and monthly AI spend in Markdown.",
   "main": "main.js",
   "scripts": {
